@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Romantic Message 💌</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ffe6f0, #fff0f5);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* النجوم */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: gold;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0.3; transform: scale(1);}
+  100% { opacity: 1; transform: scale(1.5);}
+}
+
+/* الحاوية الرئيسية */
+.message-container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* البالون */
+.balloon {
+  font-size: 50px;
+  cursor: pointer;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-15px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(-3deg); }
+  75% { transform: translateY(-15px) rotate(3deg); }
+  100% { transform: translateY(0) rotate(-3deg); }
+}
+
+/* سبونجبوب متحرك */
+.spongebob {
+  width: 100px;
+  position: absolute;
+  top: 50%;
+  left: -120px;
+  display: none;
+  transition: transform 2s ease-in-out;
+}
+
+/* الشخصية الخجولة */
+.shy-person {
+  display: none;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+/* الرسالة */
+.card {
+  background: #ffe6f7;
+  padding: 20px 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,192,203,0.5);
+  max-width: 400px;
+  margin: 20px auto;
+  text-align: center;
+  display: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* نجوم تتطاير عند فتح الرسالة */
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: gold;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* نص الرسالة */
+.card p {
+  font-size: 18px;
+  color: #a6006a;
+  line-height: 1.6;
+}
+
+/* الأزرار */
+.buttons {
+  margin-top: 15px;
+}
+.buttons button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.buttons button:hover { transform: scale(1.1); }
+.open-btn { background: #ff99cc; color: white; display: none; }
+.no-btn { background: #ccc; color: #333; display: none; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="message-container">
+  <div class="balloon" id="balloon">🎈💗</div>
+  <img src="https://upload.wikimedia.org/wikipedia/en/3/33/SpongeBob_SquarePants_character.svg" class="spongebob" id="spongebob">
+  <div class="shy-person" id="shyPerson">I have a special message for you… 💌</div>
+  <div class="card" id="messageCard">
+    <p>My dearest love 💖,<br>
+    Every moment with you fills my heart with warmth and joy. You are my sunshine, my happiness, and my everything. 🌸<br>
+    I hope this little message brings a smile to your beautiful soul 💌.<br>
+    Forever yours, 💞</p>
+  </div>
+  <div class="buttons">
+    <button class="open-btn" id="openBtn">Open 💖</button>
+    <button class="no-btn" id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<audio id="popSound">
+  <source src="https://www.soundjay.com/button/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// النجوم
+const starsContainer = document.getElementById('stars');
+for(let i=0;i<50;i++){
+  const star=document.createElement('div');
+  star.classList.add('star');
+  star.style.top=Math.random()*100+'%';
+  star.style.left=Math.random()*100+'%';
+  star.style.width=Math.random()*3+'px';
+  star.style.height=star.style.width;
+  starsContainer.appendChild(star);
+}
+
+// العناصر
+const balloon = document.getElementById('balloon');
+const spongebob = document.getElementById('spongebob');
+const shyPerson = document.getElementById('shyPerson');
+const messageCard = document.getElementById('messageCard');
+const openBtn = document.getElementById('openBtn');
+const noBtn = document.getElementById('noBtn');
+const bgMusic = document.getElementById('bgMusic');
+const popSound = document.getElementById('popSound');
+
+// تأثير سبونجبوب يتحرك
+function moveSpongebob(){
+  spongebob.style.display='block';
+  spongebob.style.left='calc(50% - 50px)';
+  spongebob.style.top='20%';
+}
+
+// نجوم متطايرة
+function sparkEffect(){
+  for(let i=0;i<20;i++){
+    const spark=document.createElement('div');
+    spark.classList.add('spark');
+    messageCard.appendChild(spark);
+    spark.style.left=Math.random()*90+'%';
+    spark.style.top=Math.random()*80+'%';
+    spark.style.opacity=1;
+    spark.animate([
+      { transform: `translateY(0px) scale(1)`, opacity:1 },
+      { transform: `translateY(-50px) scale(0)`, opacity:0 }
+    ], { duration: 1000+Math.random()*1000, iterations:1 });
+    setTimeout(()=>spark.remove(),1500);
+  }
+}
+
+balloon.addEventListener('click',()=>{
+  popSound.play();
+  moveSpongebob();
+  setTimeout(()=>{
+    shyPerson.style.display='block';
+    shyPerson.style.opacity=1;
+    openBtn.style.display='inline-block';
+    noBtn.style.display='inline-block';
+  },1500);
+  bgMusic.play();
+});
+
+openBtn.addEventListener('click',()=>{
+  messageCard.style.display='block';
+  sparkEffect();
+});
+
+noBtn.addEventListener('click',()=>{
+  alert("Oh... 💔 Maybe next time. Sending you love anyway! 💌");
+});
+</script>
+
+</body>
+</html>
